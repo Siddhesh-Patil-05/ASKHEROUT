@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine? 💕</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Confetti library for celebration -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- EmailJS for notifications -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+    <!-- Floating hearts background container -->
+    <div class="hearts-container" id="heartsContainer"></div>
+    
+    <!-- Sparkle particles container -->
+    <div class="sparkles-container" id="sparklesContainer"></div>
+
+    <!-- INTRO SCREEN -->
+    <section class="intro-screen" id="introScreen">
+        <div class="intro-content">
+            <div class="typewriter-text" id="typewriterText"></div>
+            <button class="continue-btn hidden" id="continueBtn">
+                Continue 💌
+            </button>
+        </div>
+    </section>
+
+    <!-- MAIN PROPOSAL SCREEN -->
+    <section class="proposal-screen hidden" id="proposalScreen">
+        <div class="proposal-card">
+            <!-- Card header image -->
+            <div class="card-header">
+                <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExdWJtY3J1cGlkN2h6MHBnMXd2aW4wbmZ6dGd1a2w0dWJ5ZzZ2eCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/26BRv0ThflsHCqDrG/giphy.gif" 
+                     alt="Romantic couple" 
+                     class="couple-image"
+                     onerror="this.src='https://images.unsplash.com/photo-1518621736915-f3b1c41bfd00?w=400&h=200&fit=crop'">
+            </div>
+            
+            <!-- Puppy eyes GIF -->
+            <div class="puppy-container" id="puppyContainer">
+                <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbGtxdHRiM3A5dm91a2w2eWk1Y3F4Y3Y2Z3B6dGZ1dHd2eGZ5eCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3o7TKSjRrfIPjeiVyM/giphy.gif" 
+                     alt="Begging puppy" 
+                     class="puppy-gif"
+                     id="puppyGif"
+                     onerror="this.src='https://media.giphy.com/media/3o7TKSjRrfIPjeiVyM/giphy.gif'">
+            </div>
+            
+            <!-- Main text content -->
+            <div class="card-content">
+                <h1 class="main-heading">So… I was thinking… 🤔</h1>
+                <h2 class="proposal-text">
+                    <span class="name-glow" id="nameGlow">Vaishnavi</span>… will you be my Valentine? 🥺👉👈
+                </h2>
+                <p class="sub-text">I promise I'm normal. Mostly. 😌</p>
+            </div>
+            
+            <!-- Buttons -->
+            <div class="button-container">
+                <button class="yes-btn" id="yesBtn">
+                    <span class="btn-text">YES 💖</span>
+                </button>
+                <button class="no-btn" id="noBtn">
+                    <span class="btn-text">NO 💔</span>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Popup message for NO button -->
+        <div class="popup-message hidden" id="popupMessage"></div>
+    </section>
+
+    <!-- CELEBRATION SCREEN -->
+    <section class="celebration-screen hidden" id="celebrationScreen">
+        <div class="celebration-content">
+            <!-- Celebration GIFs -->
+            <div class="celebration-gifs">
+                <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExdWJtY3J1cGlkN2h6MHBnMXd2aW4wbmZ6dGd1a2w0dWJ5ZzZ2eCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/26BRv0ThflsHCqDrG/giphy.gif" 
+                     alt="Celebration" 
+                     class="celebration-gif"
+                     id="celebrationGif"
+                     onerror="this.src='https://media.giphy.com/media/3o7TKSjRrfIPjeiVyM/giphy.gif'">
+            </div>
+            
+            <!-- Big celebratory text -->
+            <div class="celebration-text">
+                <h1 class="yay-text">YAYYYYYY 😭❤️</h1>
+                <p class="unlock-text">
+                    <span class="name-glow">Vaishnavi</span> just unlocked Valentine Mode.
+                </p>
+            </div>
+            
+            <!-- Official Agreement Section -->
+            <div class="agreement-card">
+                <h3 class="agreement-title">Official Agreement Activated 💘</h3>
+                <ul class="agreement-terms">
+                    <li>📱 Random memes at 2 AM</li>
+                    <li>😤 Cute fights over nothing</li>
+                    <li>☀️ Good morning texts (mandatory)</li>
+                    <li>😈 Unlimited teasing rights</li>
+                    <li>🧠 Occasional overthinking (on both sides)</li>
+                </ul>
+                <p class="agreement-footer">Terms and conditions: Be cute or be gone 😌✨</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Background music (only plays after YES click) -->
+    <audio id="bgMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>

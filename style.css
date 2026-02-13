@@ -1,0 +1,754 @@
+/* ========================================
+   VALENTINE PROPOSAL - MAIN STYLES
+   ======================================== */
+
+/* CSS Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --soft-pink: #ffd1dc;
+    --pastel-pink: #ffb6c1;
+    --peach: #ffdab9;
+    --lavender: #e6e6fa;
+    --hot-pink: #ff69b4;
+    --deep-pink: #ff1493;
+    --soft-white: #fff5f7;
+    --text-dark: #4a4a4a;
+    --glass-white: rgba(255, 255, 255, 0.25);
+    --glass-border: rgba(255, 255, 255, 0.4);
+}
+
+html, body {
+    height: 100%;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow-x: hidden;
+}
+
+body {
+    background: linear-gradient(135deg, var(--soft-pink) 0%, var(--peach) 50%, var(--lavender) 100%);
+    min-height: 100vh;
+    position: relative;
+}
+
+/* ========================================
+   FLOATING HEARTS BACKGROUND
+   ======================================== */
+.hearts-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.floating-heart {
+    position: absolute;
+    font-size: 20px;
+    animation: floatUp linear infinite;
+    opacity: 0.6;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.6;
+    }
+    90% {
+        opacity: 0.6;
+    }
+    100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* ========================================
+   SPARKLE PARTICLES
+   ======================================== */
+.sparkles-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.sparkle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: white;
+    border-radius: 50%;
+    animation: sparkle 2s ease-in-out infinite;
+}
+
+@keyframes sparkle {
+    0%, 100% {
+        opacity: 0;
+        transform: scale(0);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ========================================
+   UTILITY CLASSES
+   ======================================== */
+.hidden {
+    display: none !important;
+    opacity: 0;
+}
+
+/* ========================================
+   INTRO SCREEN
+   ======================================== */
+.intro-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, rgba(255, 209, 220, 0.8) 0%, rgba(255, 182, 193, 0.9) 100%);
+    backdrop-filter: blur(10px);
+    z-index: 100;
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.intro-screen.fade-out {
+    opacity: 0;
+    transform: scale(1.1);
+    pointer-events: none;
+}
+
+.intro-content {
+    text-align: center;
+    padding: 2rem;
+    max-width: 600px;
+}
+
+.typewriter-text {
+    font-size: clamp(1.5rem, 5vw, 2.5rem);
+    color: var(--text-dark);
+    line-height: 1.6;
+    min-height: 200px;
+}
+
+.typewriter-text .line {
+    display: block;
+    margin-bottom: 1rem;
+    opacity: 0;
+    animation: fadeInLine 0.5s ease forwards;
+}
+
+.typewriter-text .highlight-name {
+    color: var(--deep-pink);
+    font-weight: bold;
+    text-shadow: 0 0 10px rgba(255, 20, 147, 0.5);
+    animation: nameGlow 2s ease-in-out infinite;
+    position: relative;
+}
+
+@keyframes fadeInLine {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes nameGlow {
+    0%, 100% {
+        text-shadow: 0 0 10px rgba(255, 20, 147, 0.5), 0 0 20px rgba(255, 20, 147, 0.3);
+    }
+    50% {
+        text-shadow: 0 0 20px rgba(255, 20, 147, 0.8), 0 0 30px rgba(255, 20, 147, 0.5), 0 0 40px rgba(255, 20, 147, 0.3);
+    }
+}
+
+/* Sparkle effect around name */
+.highlight-name::before,
+.highlight-name::after {
+    content: '✨';
+    position: absolute;
+    font-size: 0.8em;
+    animation: sparkleAround 1.5s ease-in-out infinite;
+}
+
+.highlight-name::before {
+    left: -25px;
+    top: -5px;
+}
+
+.highlight-name::after {
+    right: -25px;
+    bottom: -5px;
+    animation-delay: 0.75s;
+}
+
+@keyframes sparkleAround {
+    0%, 100% {
+        transform: scale(0.5) rotate(0deg);
+        opacity: 0.5;
+    }
+    50% {
+        transform: scale(1.2) rotate(180deg);
+        opacity: 1;
+    }
+}
+
+/* Continue Button */
+.continue-btn {
+    margin-top: 2rem;
+    padding: 1rem 2.5rem;
+    font-size: 1.2rem;
+    background: linear-gradient(135deg, var(--hot-pink) 0%, var(--deep-pink) 100%);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(255, 20, 147, 0.4);
+    transition: all 0.3s ease;
+    animation: btnBounce 2s ease infinite, fadeInBtn 0.5s ease forwards;
+    opacity: 0;
+}
+
+@keyframes fadeInBtn {
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes btnBounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+.continue-btn:hover {
+    transform: scale(1.05) translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 20, 147, 0.6);
+}
+
+.continue-btn:active {
+    transform: scale(0.98);
+}
+
+/* ========================================
+   PROPOSAL SCREEN
+   ======================================== */
+.proposal-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+    z-index: 10;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+}
+
+.proposal-screen.visible {
+    opacity: 1;
+}
+
+/* Glassmorphism Card */
+.proposal-card {
+    background: var(--glass-white);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 30px;
+    padding: 2rem;
+    max-width: 450px;
+    width: 100%;
+    box-shadow: 
+        0 8px 32px rgba(255, 20, 147, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    text-align: center;
+    transform: translateY(50px);
+    opacity: 0;
+    animation: cardEntrance 1s ease forwards;
+}
+
+@keyframes cardEntrance {
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Card Header Image */
+.card-header {
+    margin-bottom: 1rem;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.couple-image {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+/* Puppy GIF Container */
+.puppy-container {
+    margin: 1rem 0;
+}
+
+.puppy-gif {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid var(--pastel-pink);
+    box-shadow: 0 4px 15px rgba(255, 20, 147, 0.3);
+    transition: all 0.5s ease;
+}
+
+/* Card Content */
+.card-content {
+    margin: 1.5rem 0;
+}
+
+.main-heading {
+    font-size: 1.3rem;
+    color: var(--text-dark);
+    margin-bottom: 1rem;
+    font-weight: 500;
+}
+
+.proposal-text {
+    font-size: clamp(1.2rem, 4vw, 1.6rem);
+    color: var(--deep-pink);
+    margin-bottom: 0.5rem;
+    line-height: 1.4;
+}
+
+.name-glow {
+    color: var(--deep-pink);
+    font-weight: bold;
+    animation: softPulse 3s ease-in-out infinite;
+}
+
+@keyframes softPulse {
+    0%, 100% {
+        text-shadow: 0 0 5px rgba(255, 20, 147, 0.3);
+    }
+    50% {
+        text-shadow: 0 0 15px rgba(255, 20, 147, 0.6), 0 0 25px rgba(255, 20, 147, 0.4);
+    }
+}
+
+.sub-text {
+    font-size: 0.95rem;
+    color: #666;
+    font-style: italic;
+    margin-top: 0.5rem;
+}
+
+/* ========================================
+   BUTTONS
+   ======================================== */
+.button-container {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 2rem;
+    position: relative;
+}
+
+/* YES Button */
+.yes-btn {
+    padding: 1rem 2.5rem;
+    font-size: 1.1rem;
+    font-weight: bold;
+    background: linear-gradient(135deg, var(--hot-pink) 0%, var(--deep-pink) 100%);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(255, 20, 147, 0.4);
+    transition: all 0.3s ease;
+    animation: yesPulse 2s ease infinite;
+    position: relative;
+    overflow: hidden;
+}
+
+@keyframes yesPulse {
+    0%, 100% {
+        box-shadow: 0 4px 15px rgba(255, 20, 147, 0.4);
+    }
+    50% {
+        box-shadow: 0 6px 25px rgba(255, 20, 147, 0.7), 0 0 30px rgba(255, 20, 147, 0.5);
+    }
+}
+
+.yes-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transition: left 0.5s ease;
+}
+
+.yes-btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 8px 30px rgba(255, 20, 147, 0.6);
+}
+
+.yes-btn:hover::before {
+    left: 100%;
+}
+
+.yes-btn:active {
+    transform: scale(0.95);
+}
+
+/* NO Button */
+.no-btn {
+    padding: 1rem 2.5rem;
+    font-size: 1.1rem;
+    font-weight: bold;
+    background: linear-gradient(135deg, #d3d3d3 0%, #a9a9a9 100%);
+    color: #666;
+    border: none;
+    border-radius: 50px;
+    cursor: not-allowed;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+.no-btn:hover {
+    animation: noShake 0.5s ease;
+}
+
+@keyframes noShake {
+    0%, 100% { transform: translateX(0) rotate(0deg); }
+    25% { transform: translateX(-5px) rotate(-5deg); }
+    75% { transform: translateX(5px) rotate(5deg); }
+}
+
+/* Popup Message for NO button */
+.popup-message {
+    position: fixed;
+    padding: 1rem 1.5rem;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    font-size: 0.9rem;
+    color: var(--text-dark);
+    z-index: 1000;
+    pointer-events: none;
+    animation: popupAppear 0.3s ease;
+    max-width: 250px;
+    text-align: center;
+}
+
+.popup-message::before {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-top: 8px solid white;
+}
+
+@keyframes popupAppear {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ========================================
+   CELEBRATION SCREEN
+   ======================================== */
+.celebration-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+    background: linear-gradient(135deg, #ff6b6b 0%, var(--hot-pink) 50%, var(--deep-pink) 100%);
+    z-index: 20;
+    opacity: 0;
+    transition: opacity 1s ease;
+    overflow-y: auto;
+}
+
+.celebration-screen.visible {
+    opacity: 1;
+}
+
+.celebration-content {
+    text-align: center;
+    max-width: 500px;
+    width: 100%;
+    padding: 2rem;
+}
+
+/* Celebration GIFs */
+.celebration-gifs {
+    margin-bottom: 1.5rem;
+}
+
+.celebration-gif {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid white;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+    animation: celebrationBounce 1s ease infinite;
+}
+
+@keyframes celebrationBounce {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+    50% {
+        transform: translateY(-10px) scale(1.05);
+    }
+}
+
+/* Celebration Text */
+.celebration-text {
+    margin-bottom: 2rem;
+}
+
+.yay-text {
+    font-size: clamp(2rem, 8vw, 3rem);
+    color: white;
+    text-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    margin-bottom: 0.5rem;
+    animation: yayPulse 1.5s ease infinite;
+}
+
+@keyframes yayPulse {
+    0%, 100% {
+        transform: scale(1);
+        text-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+    50% {
+        transform: scale(1.05);
+        text-shadow: 0 6px 20px rgba(0, 0, 0, 0.4), 0 0 30px rgba(255, 255, 255, 0.3);
+    }
+}
+
+.unlock-text {
+    font-size: 1.2rem;
+    color: white;
+    opacity: 0.9;
+}
+
+.unlock-text .name-glow {
+    color: white;
+    animation: nameGlowBright 2s ease-in-out infinite;
+}
+
+@keyframes nameGlowBright {
+    0%, 100% {
+        text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+    }
+    50% {
+        text-shadow: 0 0 20px rgba(255, 255, 255, 1), 0 0 40px rgba(255, 255, 255, 0.8);
+    }
+}
+
+/* Agreement Card */
+.agreement-card {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 25px;
+    padding: 2rem;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+    position: relative;
+    overflow: hidden;
+    animation: agreementSlide 0.8s ease forwards;
+    transform: translateY(30px);
+    opacity: 0;
+}
+
+@keyframes agreementSlide {
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.agreement-card::before {
+    content: '💝';
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    font-size: 4rem;
+    opacity: 0.2;
+    animation: heartFloat 3s ease-in-out infinite;
+}
+
+@keyframes heartFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-10px) rotate(10deg);
+    }
+}
+
+.agreement-title {
+    font-size: 1.3rem;
+    color: var(--deep-pink);
+    margin-bottom: 1rem;
+    position: relative;
+    z-index: 1;
+}
+
+.agreement-terms {
+    list-style: none;
+    text-align: left;
+    margin: 1rem 0;
+}
+
+.agreement-terms li {
+    padding: 0.7rem 0;
+    border-bottom: 1px dashed rgba(255, 20, 147, 0.3);
+    color: var(--text-dark);
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+}
+
+.agreement-terms li:hover {
+    padding-left: 10px;
+    color: var(--deep-pink);
+}
+
+.agreement-terms li:last-child {
+    border-bottom: none;
+}
+
+.agreement-footer {
+    font-size: 0.85rem;
+    color: #888;
+    font-style: italic;
+    margin-top: 1rem;
+}
+
+/* Heart burst animation around agreement */
+.heart-burst {
+    position: absolute;
+    font-size: 1.5rem;
+    animation: heartBurst 1s ease forwards;
+    pointer-events: none;
+}
+
+@keyframes heartBurst {
+    0% {
+        transform: scale(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(2) rotate(360deg) translateY(-50px);
+        opacity: 0;
+    }
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+@media (max-width: 480px) {
+    .proposal-card {
+        padding: 1.5rem;
+        margin: 0.5rem;
+    }
+    
+    .button-container {
+        flex-direction: column;
+        gap: 0.8rem;
+    }
+    
+    .yes-btn, .no-btn {
+        width: 100%;
+        padding: 0.9rem 1.5rem;
+    }
+    
+    .puppy-gif, .celebration-gif {
+        width: 120px;
+        height: 120px;
+    }
+    
+    .agreement-card {
+        padding: 1.5rem;
+    }
+    
+    .agreement-terms li {
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 320px) {
+    .typewriter-text {
+        font-size: 1.2rem;
+    }
+    
+    .proposal-card {
+        padding: 1rem;
+    }
+    
+    .agreement-card {
+        padding: 1rem;
+    }
+}
+
+/* ========================================
+   REDUCED MOTION
+   ======================================== */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
